@@ -34,6 +34,8 @@ jobs:
             exit 1
           fi
                   echo "android.useAndroidX=true" >> "$PROJECT_DIR/gradle.properties"
+                        echo "org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8" >> "$PROJECT_DIR/gradle.properties"
+  
                   
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
