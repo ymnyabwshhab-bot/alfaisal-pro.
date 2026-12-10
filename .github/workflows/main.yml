@@ -31,25 +31,6 @@ jobs:
             echo "Android app project files were not found"
             exit 1
           fi
-          echo "android.useAndroidX=true" >> "$PROJECT_DIR/gradle.properties"
-          echo "org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8" >> "$PROJECT_DIR/gradle.properties"
-          printf '\nandroid { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }\n' >> "$PROJECT_DIR/app/build.gradle.kts"
-          head -n 45 "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt" > "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt.tmp"
-          mv "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt.tmp" "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt"
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
-      - name: Build APK
-        run: gradle -p "$PROJECT_DIR" assembleDebug
-
-      - name: Prepare APK
-        run: |
-          mkdir -p artifacts
-          find "$PROJECT_DIR/app/build/outputs/apk/debug" -name "*.apk" -exec cp {} artifacts/Al-Faisal-Pro.apk \;
-          test -f artifacts/Al-Faisal-Pro.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Al-Faisal-Pro-APK
-          path: artifacts/Al-Faisal-Pro.apk
-          if-no-files-found: error
+          nl -ba "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt" | sed -n '35,70p'
+          exit 1
+          
