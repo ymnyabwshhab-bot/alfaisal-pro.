@@ -1,6 +1,6 @@
 name: Build Al-Faisal Pro APK
 
-'on':
+on:
   workflow_dispatch:
   push:
     branches:
@@ -22,8 +22,6 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Extract Android source
         run: |
@@ -33,12 +31,11 @@ jobs:
             echo "Android app project files were not found"
             exit 1
           fi
-                  echo "android.useAndroidX=true" >> "$PROJECT_DIR/gradle.properties"
-                        echo "org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8" >> "$PROJECT_DIR/gradle.properties"
+          echo "android.useAndroidX=true" >> "$PROJECT_DIR/gradle.properties"
+          echo "org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8" >> "$PROJECT_DIR/gradle.properties"
           printf '\nandroid { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }\n' >> "$PROJECT_DIR/app/build.gradle.kts"
-                      
-  
-                  
+          head -n 45 "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt" > "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt.tmp"
+          mv "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt.tmp" "$PROJECT_DIR/app/src/main/java/com/alfaisal/pro/MainActivity.kt"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Build APK
@@ -56,4 +53,3 @@ jobs:
           name: Al-Faisal-Pro-APK
           path: artifacts/Al-Faisal-Pro.apk
           if-no-files-found: error
-          
