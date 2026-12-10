@@ -33,6 +33,8 @@ jobs:
             echo "Android app project files were not found"
             exit 1
           fi
+                  echo "android.useAndroidX=true" >> "$PROJECT_DIR/gradle.properties"
+                  
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Build APK
