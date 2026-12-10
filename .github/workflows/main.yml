@@ -9,6 +9,7 @@ name: Build Al-Faisal Pro APK
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -24,11 +25,29 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Extract Android source
+        run: |
+          unzip -q alfaisal_pro_android_source.zip -d extracted
+          PROJECT_DIR="$(dirname "$(find extracted -name settings.gradle.kts -print -quit)")"
+          if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
+            echo "Android app project files were not found"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p "$PROJECT_DIR" assembleDebug
+
+      - name: Prepare APK
+        run: |
+          mkdir -p artifacts
+          find "$PROJECT_DIR/app/build/outputs/apk/debug" -name "*.apk" -exec cp {} artifacts/Al-Faisal-Pro.apk \;
+          test -f artifacts/Al-Faisal-Pro.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Al-Faisal-Pro-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: artifacts/Al-Faisal-Pro.apk
+          if-no-files-found: error
+          
